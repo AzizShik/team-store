@@ -5,6 +5,7 @@ import { createElement } from '../utils/DOM';
 import { formatPrice } from '../shared/format';
 import { pluralize } from '../shared/plural';
 import { filterBooks, Filters } from '../catalog/filter';
+import { createCartControl } from '../cart/cart-control';
 
 const CATEGORY_BADGES: Record<string, string> = {
   fiction: 'Художественная',
@@ -55,13 +56,9 @@ function renderBooks(books: Book[]): void {
       className: 'catalog-card__price',
       text: formatPrice(book.price),
     });
-    const cta = createElement('button', {
+
+    const cta = createCartControl(book.id, {
       className: 'catalog-card__cta',
-      text: 'В корзину',
-      attrs: {
-        type: 'button',
-        'aria-label': `Добавить «${book.title}» в корзину`,
-      },
     });
 
     const bottom = createElement('div', { className: 'catalog-card__bottom' }, [price, cta]);
