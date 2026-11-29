@@ -1,0 +1,357 @@
+/* Страница товара (src/pages/book.ts) */
+
+.book-page {
+  --book-cover-width: 360px;
+  --book-cover-height: 540px;
+  --book-layout-gap: var(--space-2xl);
+  --book-crumbs-size: 12px;
+  --book-badge-offset: 10px;
+  --book-title-size: 56px;
+  --book-author-size: 20px;
+  --book-meta-size: 13px;
+  --book-price-size: 40px;
+  --book-stock-size: 13px;
+  --book-description-size: 16px;
+  --book-description-lh: 25px;
+  --book-section-gap: var(--space-3xl);
+  --book-section-title-size: 24px;
+  --book-text-size: 16px;
+  --book-text-lh: 26px;
+  --book-specs-label-width: 320px;
+
+  padding-top: 25px;
+  padding-bottom: var(--space-2xl);
+}
+
+/* Хлебные крошки */
+.breadcrumbs {
+  margin-bottom: var(--space-xl);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: var(--book-crumbs-size);
+  line-height: normal;
+}
+
+/* Разделитель «/» — только визуально, скринридер его не читает */
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: '/';
+  content: '/' / '';
+  margin-inline: var(--space-sm);
+}
+
+.breadcrumbs__link {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.breadcrumbs__link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs__item[aria-current='page'] {
+  color: var(--color-ink);
+}
+
+/* Обложка + информация */
+.book {
+  display: grid;
+  grid-template-columns: var(--book-cover-width) minmax(0, 1fr);
+  gap: var(--book-layout-gap);
+  align-items: start;
+}
+
+.book__cover {
+  width: var(--book-cover-width);
+  height: var(--book-cover-height);
+  object-fit: cover;
+}
+
+.book__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* В макете плашка сдвинута вправо относительно названия */
+.book__badge {
+  margin-left: var(--book-badge-offset);
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-badge);
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.book__title {
+  margin-top: var(--space-md);
+  font-size: var(--book-title-size);
+  font-weight: 800;
+  line-height: normal;
+}
+
+.book__author {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--book-author-size);
+  line-height: normal;
+}
+
+.book__meta {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--book-meta-size);
+  line-height: normal;
+}
+
+.book__price {
+  margin-top: 25px;
+  font-size: var(--book-price-size);
+  font-weight: 800;
+  line-height: normal;
+}
+
+/* Точка — кружок через CSS, в тексте только «В наличии» */
+.book__stock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  color: var(--color-success);
+  font-size: var(--book-stock-size);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.book__stock::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+}
+
+.book__cart {
+  margin-top: var(--space-lg);
+}
+
+.book__description {
+  max-width: 700px;
+  margin-top: var(--space-xl);
+  font-size: var(--book-description-size);
+  line-height: var(--book-description-lh);
+}
+
+/* «О книге» и «Характеристики» */
+.book-section {
+  margin-top: var(--book-section-gap);
+}
+
+.book-section__title {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--book-section-title-size);
+  font-weight: 700;
+  line-height: normal;
+}
+
+.book-section__text {
+  max-width: 880px;
+  margin-top: var(--space-md);
+  font-size: var(--book-text-size);
+  line-height: var(--book-text-lh);
+}
+
+.book-specs {
+  margin-top: var(--space-md);
+}
+
+.book-specs__row {
+  display: grid;
+  grid-template-columns: var(--book-specs-label-width) minmax(0, 620px);
+  column-gap: var(--space-lg);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.book-specs__label {
+  color: var(--color-muted);
+}
+
+.book-specs__value {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* Книга не найдена — по образцу пустой корзины */
+.book-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4xl) var(--space-lg) var(--space-3xl);
+  text-align: center;
+}
+
+.book-empty__title {
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+}
+
+.book-empty__text {
+  margin-bottom: var(--space-2xl);
+  color: var(--color-muted);
+}
+
+/* Кнопка Primary, как «Перейти в каталог» в пустой корзине */
+.book-empty__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 52px;
+  padding-inline: var(--space-xl);
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+  font-size: var(--fs-button);
+  font-weight: 600;
+  line-height: var(--lh-button);
+  letter-spacing: var(--ls-button);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.book-empty__link:hover {
+  background-color: var(--color-ink-hover);
+}
+
+.book-empty__link:active {
+  background-color: var(--color-ink-active);
+}
+
+@media (max-width: 1023px) {
+  .book-page {
+    --book-cover-width: 260px;
+    --book-cover-height: 390px;
+    --book-layout-gap: var(--space-xl);
+    --book-badge-offset: 12px;
+    --book-title-size: 36px;
+    --book-author-size: 18px;
+    --book-meta-size: 12px;
+    --book-price-size: 32px;
+    --book-stock-size: 12px;
+    --book-description-size: 15px;
+    --book-description-lh: 22px;
+    --book-section-gap: 50px;
+    --book-section-title-size: 20px;
+    --book-text-size: 15px;
+    --book-text-lh: 24px;
+    --book-specs-label-width: 200px;
+
+    padding-top: var(--space-md);
+  }
+
+  .breadcrumbs {
+    margin-bottom: var(--space-md);
+  }
+
+  .book__author {
+    margin-top: var(--space-sm);
+  }
+
+  .book__meta {
+    margin-top: var(--space-xs);
+  }
+
+  .book__price {
+    margin-top: var(--space-lg);
+  }
+
+  .book__stock {
+    margin-top: var(--space-sm);
+  }
+
+  .book__cart {
+    --cart-control-button-width: 260px;
+    --cart-control-button-height: 48px;
+    --cart-control-stepper-width: 260px;
+    --cart-control-stepper-height: 48px;
+
+    margin-top: var(--space-md);
+  }
+
+  .book__description {
+    margin-top: var(--space-lg);
+  }
+}
+
+@media (max-width: 767px) {
+  .book-page {
+    --book-crumbs-size: 11px;
+    --book-title-size: 26px;
+    --book-author-size: 16px;
+    --book-price-size: 28px;
+    --book-section-gap: var(--space-2xl);
+    --book-section-title-size: 18px;
+    --book-text-lh: 23px;
+  }
+
+  /* Одна колонка: обложка по центру, информация под ней */
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .book__cover {
+    justify-self: center;
+    width: 220px;
+    height: 330px;
+  }
+
+  /* Кнопка и степпер во всю ширину */
+  .book__cart {
+    --cart-control-button-width: 100%;
+    --cart-control-button-height: 44px;
+    --cart-control-stepper-width: 100%;
+    --cart-control-stepper-height: 44px;
+
+    display: flex;
+    width: 100%;
+  }
+
+  /* Характеристики стопкой: подпись над значением */
+  .book-specs__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    padding-block: 8px;
+  }
+
+  .book-specs__label {
+    font-size: 10px;
+    line-height: normal;
+  }
+
+  .book-specs__value {
+    font-size: 13px;
+    line-height: normal;
+  }
+
+  .book-empty {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+}
