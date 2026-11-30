@@ -11,8 +11,10 @@ export interface Filters {
 }
 
 export function filterBooks(books: readonly Book[], filters: Filters): Book[] {
+  const query = filters.query.trim().toLowerCase();
+
   const result = books.filter((book) => {
-    if (filters.query && !book.title.toLowerCase().includes(filters.query)) return false;
+    if (filters.query && !book.title.toLowerCase().includes(query)) return false;
     if (filters.category && book.category !== filters.category) return false;
     if (filters.minPrice !== null && book.price < filters.minPrice) return false;
     if (filters.maxPrice !== null && book.price > filters.maxPrice) return false;
