@@ -7,7 +7,7 @@
 
 ## Интервью (я — кандидат)
 
-🎥 [<ССЫЛКА НА ВИДЕО>](https://drive.google.com/file/d/15JPyJ1pQFKSasesXnfyiiNLdILhDjkhn/view?usp=drive_link)
+🎥 [Запись интервью (Google Диск)](https://drive.google.com/file/d/15JPyJ1pQFKSasesXnfyiiNLdILhDjkhn/view?usp=drive_link)
 
 ## Ссылки
 
